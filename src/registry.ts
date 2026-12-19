@@ -14,6 +14,7 @@ export interface PackageEntry {
   readonly branch: string
   readonly ecosystems: readonly Ecosystem[]
   readonly visibility: Visibility
+  readonly pinned?: boolean
   readonly docsUrl?: string
   readonly toolPath?: string
   readonly license?: string
@@ -41,6 +42,17 @@ const REGISTRY: RegistryConfig = registryData as RegistryConfig
 export const DEFAULT_DOMAIN: string = REGISTRY.domain
 
 export const PACKAGES: readonly PackageEntry[] = REGISTRY.packages
+
+export function partitionPackages(packages: readonly PackageEntry[]): {
+  readonly pinned: readonly PackageEntry[]
+  readonly other: readonly PackageEntry[]
+} {
+  const pinned = packages.filter((pkg) => pkg.pinned === true)
+  const other = packages
+    .filter((pkg) => pkg.pinned !== true)
+    .toSorted((a, b) => a.name.localeCompare(b.name, 'en'))
+  return { pinned, other }
+}
 
 const PACKAGE_BY_NAME = new Map(PACKAGES.map((pkg) => [pkg.name, pkg]))
 
@@ -82,9 +94,10 @@ export function resolveAlias(
 }
 
 export function buildRegistryPayload(domain: string = DEFAULT_DOMAIN) {
+  const { pinned, other } = partitionPackages(PACKAGES)
   return {
     domain,
-    packages: PACKAGES.map((pkg) => ({
+    packages: [...pinned, ...other].map((pkg) => ({
       name: pkg.name,
       importPath: `${domain}/${pkg.name}`,
       description: pkg.description,
@@ -93,6 +106,7 @@ export function buildRegistryPayload(domain: string = DEFAULT_DOMAIN) {
       branch: pkg.branch,
       ecosystems: pkg.ecosystems,
       visibility: pkg.visibility,
+      ...(pkg.pinned === true ? { pinned: true } : {}),
       ...(pkg.docsUrl === undefined ? {} : { docsUrl: pkg.docsUrl }),
       ...(pkg.toolPath === undefined
         ? {}

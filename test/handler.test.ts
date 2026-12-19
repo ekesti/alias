@@ -42,13 +42,20 @@ describe('go-import resolution', () => {
 })
 
 describe('browser and machine routes', () => {
-  it('renders package index at root', async () => {
+  it('renders package index at root with pinned then alphabetical order', async () => {
     const res = handleRequest(req('/'))
     const html = await res.text()
     expect(res.status).toBe(200)
-    expect(html).toContain('ekesti.dev/etch')
-    expect(html).toContain('ekesti.dev/c0')
-    expect(html).toContain('ekesti.dev/wlx')
+    expect(html).toContain('Pinned')
+    expect(html).toContain('pin-divider')
+    const etchIdx = html.indexOf('ekesti.dev/etch')
+    const c0Idx = html.indexOf('ekesti.dev/c0')
+    const caesuraIdx = html.indexOf('ekesti.dev/caesura')
+    const wlxIdx = html.indexOf('ekesti.dev/wlx')
+    expect(etchIdx).toBeGreaterThan(-1)
+    expect(etchIdx).toBeLessThan(c0Idx)
+    expect(c0Idx).toBeLessThan(caesuraIdx)
+    expect(caesuraIdx).toBeLessThan(wlxIdx)
   })
 
   it('renders package detail page with go tool snippet', async () => {

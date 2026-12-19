@@ -183,6 +183,21 @@ h1 {
   white-space: nowrap;
 }
 
+.section-label {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--dim);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin: 0 0 0.55rem;
+}
+
+.pin-divider {
+  border: 0;
+  border-top: 1px dashed var(--border-strong);
+  margin: 1.5rem 0;
+}
+
 .list {
   display: grid;
   margin: 0;

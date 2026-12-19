@@ -1,4 +1,8 @@
-import type { AliasMatch, PackageEntry } from './registry'
+import {
+  type AliasMatch,
+  type PackageEntry,
+  partitionPackages,
+} from './registry'
 import { escapeHtml, renderTemplate } from './render'
 import jsonLdTemplate from './templates/partials/json-ld.html' with { type: 'text' }
 
@@ -43,7 +47,8 @@ export function renderLlmsTxt(
   domain: string,
   packages: readonly PackageEntry[],
 ): string {
-  const entries = packages
+  const { pinned, other } = partitionPackages(packages)
+  const entries = [...pinned, ...other]
     .map((pkg) => formatLlmsEntry(domain, pkg))
     .join('\n')
   return [

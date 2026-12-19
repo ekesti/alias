@@ -3,6 +3,7 @@
   "packages": [
     {
       "name": "etch",
+      "pinned": true,
       "description": "Native cross-platform desktop UI framework for pure Go (CGO_ENABLED=0).",
       "vcs": "git",
       "repoUrl": "https://github.com/ekesti/etch",
@@ -15,6 +16,7 @@
     },
     {
       "name": "c0",
+      "pinned": true,
       "description": "Compile-time ABI stub and callback generator for CGO_ENABLED=0 Go.",
       "vcs": "git",
       "repoUrl": "https://github.com/ekesti/c0",

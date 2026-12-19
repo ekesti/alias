@@ -1,5 +1,9 @@
 import markSvg from './assets/mark.svg' with { type: 'text' }
-import type { AliasMatch, PackageEntry } from './registry'
+import {
+  type AliasMatch,
+  type PackageEntry,
+  partitionPackages,
+} from './registry'
 import { renderTemplate } from './render'
 import { renderSoftwareJsonLd } from './seo'
 import goImportTemplate from './templates/go-import.html' with { type: 'text' }
@@ -12,6 +16,7 @@ import badgeTemplate from './templates/partials/badge.html' with { type: 'text' 
 import goMetaTemplate from './templates/partials/go-meta.html' with { type: 'text' }
 import metaRowTemplate from './templates/partials/meta-row.html' with { type: 'text' }
 import packageRowTemplate from './templates/partials/package-row.html' with { type: 'text' }
+import packageSectionTemplate from './templates/partials/package-section.html' with { type: 'text' }
 import robotsMetaTemplate from './templates/partials/robots-meta.html' with { type: 'text' }
 import snippetTemplate from './templates/partials/snippet.html' with { type: 'text' }
 import socialMetaTemplate from './templates/partials/social-meta.html' with { type: 'text' }
@@ -141,13 +146,11 @@ function renderSocialMeta(
   })
 }
 
-export function renderIndexPage(
+function renderPackageRows(
   domain: string,
   packages: readonly PackageEntry[],
 ): string {
-  const title = `${domain} — Package Index`
-  const description = `Canonical import root for Ekesti packages on ${domain}.`
-  const rows = packages
+  return packages
     .map((pkg) =>
       renderTemplate(packageRowTemplate, {
         domain,
@@ -157,8 +160,43 @@ export function renderIndexPage(
       }),
     )
     .join('\n')
+}
 
-  const body = renderTemplate(indexTemplate, { rows })
+function renderIndexSections(
+  domain: string,
+  packages: readonly PackageEntry[],
+): string {
+  const { pinned, other } = partitionPackages(packages)
+  const sections: string[] = []
+  if (pinned.length > 0) {
+    sections.push(
+      renderTemplate(packageSectionTemplate, {
+        label: 'Pinned',
+        rows: renderPackageRows(domain, pinned),
+      }),
+    )
+  }
+  if (other.length > 0) {
+    const label = pinned.length > 0 ? 'All packages' : 'Packages'
+    sections.push(
+      renderTemplate(packageSectionTemplate, {
+        label,
+        rows: renderPackageRows(domain, other),
+      }),
+    )
+  }
+  return sections.join('\n<hr class="pin-divider" />\n')
+}
+
+export function renderIndexPage(
+  domain: string,
+  packages: readonly PackageEntry[],
+): string {
+  const title = `${domain} — Package Index`
+  const description = `Canonical import root for Ekesti packages on ${domain}.`
+  const body = renderTemplate(indexTemplate, {
+    sections: renderIndexSections(domain, packages),
+  })
   return renderDocument({
     title,
     description,
