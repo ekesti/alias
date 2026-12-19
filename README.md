@@ -25,7 +25,7 @@ bun run fmt:check
 ### Structure
 
 - `registry.json` — Single-source-of-truth package catalog at project root
-- `src/assets/` — Real `styles.css`, `mark.svg`, `favicon.svg`, and `copy.js`
+- `src/assets/` — Real `styles.css`, `mark.svg`, and `favicon.svg`
 - `src/templates/` — Real HTML page templates (`layout.html`, `go-import.html`, `index.html`, `package.html`, `not-found.html`) and reusable `partials/`
 - `src/render.ts` — Strict `{{escaped}}` / `{{{raw}}}` template renderer
 - `src/registry.ts` — Typed loader and alias resolver backed by `registry.json`

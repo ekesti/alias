@@ -1,4 +1,3 @@
-import copyScript from './assets/copy.js' with { type: 'text' }
 import markSvg from './assets/mark.svg' with { type: 'text' }
 import type { AliasMatch, PackageEntry } from './registry'
 import { renderTemplate } from './render'
@@ -36,7 +35,6 @@ function renderDocument(opts: DocumentOptions): string {
     styles: stylesCss,
     mark: markSvg,
     body: opts.body,
-    script: copyScript,
   })
 }
 
