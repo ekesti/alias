@@ -165,6 +165,11 @@ h1 {
   color: var(--fg-bright);
 }
 
+.pkg-title {
+  font-family: var(--mono);
+  letter-spacing: -0.02em;
+}
+
 .lead {
   color: var(--muted);
   font-size: 0.98rem;
