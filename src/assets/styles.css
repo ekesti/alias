@@ -237,6 +237,16 @@ h1 {
   transition: color 160ms var(--ease);
 }
 
+.alias-prefix {
+  color: var(--dim);
+  font-weight: 400;
+}
+
+.alias-slash {
+  color: color-mix(in oklab, var(--dim) 65%, transparent);
+  margin-inline: 0.04em;
+}
+
 .pkg-row:hover .pkg-row-title {
   color: var(--accent);
 }

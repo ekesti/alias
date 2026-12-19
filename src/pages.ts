@@ -4,7 +4,7 @@ import {
   type PackageEntry,
   partitionPackages,
 } from './registry'
-import { renderTemplate } from './render'
+import { escapeHtml, renderTemplate } from './render'
 import { renderSoftwareJsonLd } from './seo'
 import goImportTemplate from './templates/go-import.html' with { type: 'text' }
 import indexTemplate from './templates/index.html' with { type: 'text' }
@@ -12,6 +12,7 @@ import layoutTemplate from './templates/layout.html' with { type: 'text' }
 import notFoundTemplate from './templates/not-found.html' with { type: 'text' }
 import packageTemplate from './templates/package.html' with { type: 'text' }
 import actionLinkTemplate from './templates/partials/action-link.html' with { type: 'text' }
+import aliasPathTemplate from './templates/partials/alias-path.html' with { type: 'text' }
 import badgeTemplate from './templates/partials/badge.html' with { type: 'text' }
 import goMetaTemplate from './templates/partials/go-meta.html' with { type: 'text' }
 import metaRowTemplate from './templates/partials/meta-row.html' with { type: 'text' }
@@ -103,27 +104,43 @@ function renderPackageActions(match: AliasMatch): string {
   return links.join('')
 }
 
+function renderAliasPath(domain: string, path: string): string {
+  return renderTemplate(aliasPathTemplate, { domain, path }).trim()
+}
+
 function renderSnippets(match: AliasMatch): string {
-  const commands = [`go get ${match.importPath}`]
+  const pkgPath = match.subpath
+    ? `${match.pkg.name}/${match.subpath}`
+    : match.pkg.name
+  const items: Array<[string, string]> = [
+    [
+      `go get ${match.importPath}`,
+      `${escapeHtml('go get ')}${renderAliasPath(match.domain, pkgPath)}`,
+    ],
+  ]
   if (match.pkg.toolPath !== undefined) {
-    commands.push(`go get -tool ${match.importRoot}/${match.pkg.toolPath}`)
+    const toolRel = `${match.pkg.name}/${match.pkg.toolPath}`
+    items.push([
+      `go get -tool ${match.importRoot}/${match.pkg.toolPath}`,
+      `${escapeHtml('go get -tool ')}${renderAliasPath(match.domain, toolRel)}`,
+    ])
   }
-  return commands
-    .map((command) => renderTemplate(snippetTemplate, { command }))
+  return items
+    .map(([command, display]) =>
+      renderTemplate(snippetTemplate, { command, display }),
+    )
     .join('')
 }
 
 function renderMetaRows(match: AliasMatch): string {
+  const goImportHtml = `${renderAliasPath(match.domain, match.pkg.name)}${escapeHtml(` ${match.pkg.vcs} ${match.pkg.repoUrl}`)}`
   const rows: Array<[string, string]> = [
-    [
-      'go-import',
-      `${match.importRoot} ${match.pkg.vcs} ${match.pkg.repoUrl}`,
-    ],
-    ['branch', match.pkg.branch],
-    ['visibility', match.pkg.visibility],
+    ['go-import', goImportHtml],
+    ['branch', escapeHtml(match.pkg.branch)],
+    ['visibility', escapeHtml(match.pkg.visibility)],
   ]
   if (match.pkg.license !== undefined) {
-    rows.push(['license', match.pkg.license])
+    rows.push(['license', escapeHtml(match.pkg.license)])
   }
   return rows
     .map(([label, value]) =>
@@ -153,7 +170,7 @@ function renderPackageRows(
   return packages
     .map((pkg) =>
       renderTemplate(packageRowTemplate, {
-        domain,
+        aliasPath: renderAliasPath(domain, pkg.name),
         name: pkg.name,
         description: pkg.description,
         badges: renderBadges(pkg),
@@ -230,8 +247,11 @@ function renderPackageHeadExtra(match: AliasMatch, title: string): string {
 
 export function renderPackagePage(match: AliasMatch): string {
   const title = `${match.importPath} — ${match.domain}`
+  const pkgPath = match.subpath
+    ? `${match.pkg.name}/${match.subpath}`
+    : match.pkg.name
   const body = renderTemplate(packageTemplate, {
-    importPath: match.importPath,
+    aliasPath: renderAliasPath(match.domain, pkgPath),
     description: match.pkg.description,
     actions: renderPackageActions(match),
     snippets: renderSnippets(match),
@@ -250,7 +270,10 @@ export function renderNotFoundPage(
   domain: string,
   pathname: string,
 ): string {
-  const body = renderTemplate(notFoundTemplate, { domain, pathname })
+  const rel = pathname.replace(/^\/+/, '')
+  const body = renderTemplate(notFoundTemplate, {
+    aliasPath: renderAliasPath(domain, rel),
+  })
   return renderDocument({
     title: `404 — ${domain}`,
     description: `No package alias registered for ${pathname}.`,
