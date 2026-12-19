@@ -1,8 +1,8 @@
-# `@ekesti/alias`
+## `@ekesti/alias`
 
 Canonical vanity import root for `ekesti.dev`, built with zero runtime dependencies on TypeScript + Bun. Runs identically as a Cloudflare Worker (`src/worker.ts`) and a local Bun server (`src/server.ts`).
 
-## Stack
+### Stack
 
 - **Runtime & tests:** Bun (`bun test`, `bun --watch src/server.ts`)
 - **Typecheck & lint:** `oxlint` (`typeAware`, `typeCheck`, `tsgo`)
@@ -10,7 +10,7 @@ Canonical vanity import root for `ekesti.dev`, built with zero runtime dependenc
 - **Environment:** Nix flake (`flake.nix`) + `direnv` (`.envrc`)
 - **Deploy target:** Cloudflare Workers (`wrangler.toml`)
 
-## Development
+### Development
 
 ```sh
 direnv allow
@@ -22,7 +22,7 @@ bun run check
 bun run fmt:check
 ```
 
-## Structure
+### Structure
 
 - `registry.json` — Single-source-of-truth package catalog at project root
 - `src/assets/` — Real `styles.css`, `mark.svg`, `favicon.svg`, and `copy.js`
@@ -33,7 +33,7 @@ bun run fmt:check
 - `src/handler.ts` — Pure Web-standard HTTP router
 - `src/worker.ts` / `src/server.ts` — Cloudflare Workers and Bun entrypoints
 
-## Endpoints
+### Endpoints
 
 - `GET /` — Browser package directory (or JSON with `Accept: application/json`)
 - `GET /registry.json` — Machine-readable registry catalog
@@ -42,6 +42,6 @@ bun run fmt:check
 - `GET /<pkg>[/<subpath>]?redirect=1` — `302` redirect to docs or source
 - `GET /favicon.svg`, `GET /robots.txt`, `GET /sitemap.xml`, `GET /llms.txt`
 
-## Adding a Package
+### Adding a Package
 
 Add an entry to `packages` in [registry.json](registry.json) and deploy. Since `ekesti.dev` is dedicated solely to this Worker (`ekesti.dev/*`), no code or route changes are needed.
