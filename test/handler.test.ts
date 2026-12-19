@@ -134,8 +134,11 @@ describe('browser and machine routes', () => {
     )
     expect(etchHtml).toContain('application/ld+json')
     expect(etchHtml).toContain('SoftwareSourceCode')
-    expect(etchHtml).toContain('name="robots" content="noindex"')
+    expect(etchHtml).not.toContain('name="robots" content="noindex"')
     expect(etchHtml).not.toContain('{{{')
+
+    const caesuraHtml = await handleRequest(req('/caesura')).text()
+    expect(caesuraHtml).toContain('name="robots" content="noindex"')
 
     const c0Html = await handleRequest(req('/c0')).text()
     expect(c0Html).not.toContain('name="robots" content="noindex"')
@@ -153,7 +156,7 @@ describe('browser and machine routes', () => {
     expect(xml).toContain('<loc>https://ekesti.dev/</loc>')
     expect(xml).toContain('<loc>https://ekesti.dev/c0</loc>')
     expect(xml).toContain('<loc>https://ekesti.dev/wlx</loc>')
-    expect(xml).not.toContain('<loc>https://ekesti.dev/etch</loc>')
+    expect(xml).toContain('<loc>https://ekesti.dev/etch</loc>')
     expect(xml).not.toContain('<loc>https://ekesti.dev/caesura</loc>')
 
     const llms = handleRequest(req('/llms.txt'))

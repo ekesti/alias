@@ -8,7 +8,7 @@
       "repoUrl": "https://github.com/ekesti/etch",
       "branch": "main",
       "ecosystems": ["go"],
-      "visibility": "private",
+      "visibility": "public",
       "docsUrl": "https://etch.ekesti.dev",
       "toolPath": "cmd/etch",
       "license": "Apache-2.0"
