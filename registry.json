@@ -1,0 +1,44 @@
+{
+  "domain": "ekesti.dev",
+  "packages": [
+    {
+      "name": "etch",
+      "description": "Native cross-platform desktop UI framework for pure Go (CGO_ENABLED=0).",
+      "vcs": "git",
+      "repoUrl": "https://github.com/ekesti/etch",
+      "branch": "main",
+      "ecosystems": ["go"],
+      "visibility": "private",
+      "docsUrl": "https://etch.ekesti.dev",
+      "toolPath": "cmd/etch",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "c0",
+      "description": "Compile-time ABI stub and callback generator for CGO_ENABLED=0 Go.",
+      "vcs": "git",
+      "repoUrl": "https://github.com/ekesti/c0",
+      "branch": "main",
+      "ecosystems": ["go"],
+      "visibility": "public"
+    },
+    {
+      "name": "wlx",
+      "description": "Dual-backend Wayland client protocol library and DMA-BUF presentation toolkit for pure Go.",
+      "vcs": "git",
+      "repoUrl": "https://github.com/ekesti/wlx",
+      "branch": "main",
+      "ecosystems": ["go"],
+      "visibility": "public"
+    },
+    {
+      "name": "caesura",
+      "description": "Discord MCP server for Ekesti.",
+      "vcs": "git",
+      "repoUrl": "https://github.com/ekesti/caesura",
+      "branch": "main",
+      "ecosystems": ["go"],
+      "visibility": "private"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {{{headExtra}}}
+    <style>
+      {{{styles}}}
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/">
+          {{{mark}}}
+          <span>{{domain}}</span>
+        </a>
+        <nav class="top-links">
+          <a href="/registry.json">registry.json</a>
+          <a href="https://github.com/ekesti">github</a>
+        </nav>
+      </header>
+      {{{body}}}
+    </main>
+    <footer>
+      <a href="https://ekesti.world">ekesti.world</a>
+      <span>Go vanity import root</span>
+    </footer>
+    <!-- oxfmt-ignore -->
+    <script>{{{script}}}</script>
+  </body>
+</html>

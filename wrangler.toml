@@ -1,0 +1,14 @@
+name = "ekesti-alias"
+main = "dist/worker.js"
+compatibility_date = "2026-12-01"
+
+[observability]
+enabled = true
+
+# ekesti.dev is dedicated solely to this alias root.
+# Subdomains (such as etch.ekesti.dev) are unaffected by apex routes.
+# Uncomment once deployed in Cloudflare:
+#
+# routes = [
+#   { pattern = "ekesti.dev/*", zone_name = "ekesti.dev" },
+# ]
