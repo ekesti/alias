@@ -1,7 +1,7 @@
 {
   "name": "@ekesti/alias",
   "private": true,
-  "license": "Apache-2.0",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "build": "bun build src/worker.ts --target=browser --format=esm --outdir=dist",
