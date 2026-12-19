@@ -47,7 +47,7 @@ describe('browser and machine routes', () => {
     const html = await res.text()
     expect(res.status).toBe(200)
     expect(html).toContain('Pinned')
-    expect(html).toContain('pin-divider')
+    expect(html).not.toContain('pin-divider')
     expect(html).toContain('alias-prefix')
     expect(html).toContain('alias-slash')
     const etchIdx = html.indexOf('href="/etch"')

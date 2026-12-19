@@ -202,7 +202,7 @@ function renderIndexSections(
       }),
     )
   }
-  return sections.join('\n<hr class="pin-divider" />\n')
+  return sections.join('\n')
 }
 
 export function renderIndexPage(
