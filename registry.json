@@ -22,7 +22,8 @@
       "repoUrl": "https://github.com/ekesti/c0",
       "branch": "main",
       "ecosystems": ["go"],
-      "visibility": "public"
+      "visibility": "public",
+      "license": "MIT"
     },
     {
       "name": "wlx",
@@ -31,7 +32,28 @@
       "repoUrl": "https://github.com/ekesti/wlx",
       "branch": "main",
       "ecosystems": ["go"],
-      "visibility": "public"
+      "visibility": "public",
+      "license": "MIT"
+    },
+    {
+      "name": "limn",
+      "description": "Fast, zero-dependency, synchronous lexical syntax highlighter.",
+      "vcs": "git",
+      "repoUrl": "https://github.com/ekesti/limn",
+      "branch": "main",
+      "ecosystems": ["go"],
+      "visibility": "public",
+      "license": "MIT"
+    },
+    {
+      "name": "scarf",
+      "description": "Strongly typed, async-native Rust-to-Go FFI without cgo.",
+      "vcs": "git",
+      "repoUrl": "https://github.com/ekesti/scarf",
+      "branch": "main",
+      "ecosystems": ["go"],
+      "visibility": "public",
+      "license": "MIT"
     },
     {
       "name": "caesura",
