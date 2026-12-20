@@ -37,6 +37,7 @@
     },
     {
       "name": "limn",
+      "pinned": true,
       "description": "Fast, zero-dependency, synchronous lexical syntax highlighter.",
       "vcs": "git",
       "repoUrl": "https://github.com/ekesti/limn",
