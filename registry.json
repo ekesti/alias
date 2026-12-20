@@ -23,6 +23,7 @@
       "branch": "main",
       "ecosystems": ["go"],
       "visibility": "public",
+      "docsUrl": "https://c0.ekesti.dev",
       "license": "MIT"
     },
     {
@@ -33,6 +34,7 @@
       "branch": "main",
       "ecosystems": ["go"],
       "visibility": "public",
+      "docsUrl": "https://wlx.ekesti.dev",
       "license": "MIT"
     },
     {
@@ -44,6 +46,7 @@
       "branch": "main",
       "ecosystems": ["go"],
       "visibility": "public",
+      "docsUrl": "https://limn.ekesti.dev",
       "license": "MIT"
     },
     {
@@ -54,6 +57,7 @@
       "branch": "main",
       "ecosystems": ["go"],
       "visibility": "public",
+      "docsUrl": "https://scarf.ekesti.dev",
       "license": "MIT"
     },
     {
