@@ -61,6 +61,16 @@
       "license": "MIT"
     },
     {
+      "name": "etch-editor",
+      "description": "Layered, headless-first code editor and diff viewer for Etch.",
+      "vcs": "git",
+      "repoUrl": "https://github.com/ekesti/etch-editor",
+      "branch": "main",
+      "ecosystems": ["go"],
+      "visibility": "public",
+      "license": "MIT"
+    },
+    {
       "name": "caesura",
       "description": "Discord MCP server for Ekesti.",
       "vcs": "git",
