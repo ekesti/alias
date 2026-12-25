@@ -71,6 +71,16 @@
       "license": "MIT"
     },
     {
+      "name": "etch-markdown",
+      "description": "Headless-first, GPU-accelerated Markdown and LaTeX math rendering library for Etch.",
+      "vcs": "git",
+      "repoUrl": "https://github.com/ekesti/etch-markdown",
+      "branch": "main",
+      "ecosystems": ["go"],
+      "visibility": "public",
+      "license": "MIT"
+    },
+    {
       "name": "caesura",
       "description": "Discord MCP server for Ekesti.",
       "vcs": "git",
