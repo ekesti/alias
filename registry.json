@@ -81,6 +81,16 @@
       "license": "MIT"
     },
     {
+      "name": "etch-terminal",
+      "description": "Headless-first, GPU-accelerated terminal emulator widget for Etch.",
+      "vcs": "git",
+      "repoUrl": "https://github.com/ekesti/etch-terminal",
+      "branch": "main",
+      "ecosystems": ["go"],
+      "visibility": "public",
+      "license": "MIT"
+    },
+    {
       "name": "caesura",
       "description": "Discord MCP server for Ekesti.",
       "vcs": "git",
