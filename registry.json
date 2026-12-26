@@ -91,6 +91,16 @@
       "license": "MIT"
     },
     {
+      "name": "etch-webview",
+      "description": "Pure-Go (CGO_ENABLED=0) cross-platform system WebView library for Etch.",
+      "vcs": "git",
+      "repoUrl": "https://github.com/ekesti/etch-webview",
+      "branch": "main",
+      "ecosystems": ["go"],
+      "visibility": "public",
+      "license": "MIT"
+    },
+    {
       "name": "caesura",
       "description": "Discord MCP server for Ekesti.",
       "vcs": "git",
